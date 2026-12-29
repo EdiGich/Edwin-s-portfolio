@@ -16,7 +16,6 @@ export default function ChatButton({ isOpen, onClick }) {
   useEffect(() => {
     if (isOpen) return;
     const interval = setInterval(() => setRingKey((k) => k + 1), 4000);
-    setRingKey((k) => k + 1);
     return () => clearInterval(interval);
   }, [isOpen]);
 

@@ -71,7 +71,7 @@ export default function ChatBot() {
         setIsStreaming(false);
       }
     },
-    [messages, isStreaming]
+    [messages, isStreaming, sessionId]
   );
 
   const toggleOpen = () => setIsOpen((prev) => !prev);

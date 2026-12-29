@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -33,7 +33,6 @@ const info = [
 const Contact = () => {
   const [selectedReason, setSelectedReason] = useState("");
   const [customReason, setCustomReason] = useState("");
-  const [finalSubject, setFinalSubject] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -43,18 +42,7 @@ const Contact = () => {
 
   const handleSubjectChange = (reason) => {
     setSelectedReason(reason);
-    if (reason === "custom") {
-      setFinalSubject(customReason);
-    } else {
-      setFinalSubject(customReason);
-    }
   };
-
-  useEffect(() => {
-    setFinalSubject(
-      selectedReason === "custom" ? customReason : selectedReason
-    );
-  }, [selectedReason, customReason]);
 
   const handleEmailChange = (e) => {
     const value = e.target.value;
@@ -79,8 +67,8 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    // const subject = selectedReason === "custom" ? customReason : selectedReason;
-    const formData = { name, email, phone, message, subject: finalSubject };
+    const subject = selectedReason === "custom" ? customReason : selectedReason;
+    const formData = { name, email, phone, message, subject };
 
     try {
       const response = await fetch("/api/contact", {
@@ -198,7 +186,6 @@ const Contact = () => {
                     value={customReason}
                     onChange={(e) => {
                       setCustomReason(e.target.value);
-                      setFinalSubject(e.target.value); //Updates the final sebject in real time
                     }}
                   />
                 )}

@@ -101,6 +101,7 @@ const Events = () => {
                     src={event.image}
                     alt={event.title}
                     fill
+                    sizes="(min-width: 1200px) 25vw, (min-width: 768px) 50vw, 80vw"
                     draggable={false}
                     className="object-contain"
                   />

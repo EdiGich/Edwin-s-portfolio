@@ -25,9 +25,9 @@ const Photo = () => {
           onContextMenu={(e) => e.preventDefault()}
         >
           <Image
-            src="/assets/profile.png"
+            src="/assets/profile.jpg"
             priority
-            quality={100}
+            sizes="300px"
             fill
             alt=""
             draggable={false}

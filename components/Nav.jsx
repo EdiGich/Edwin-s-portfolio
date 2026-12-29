@@ -37,7 +37,7 @@ const Nav = () => {
     if (link.name === 'events' && pathname === '/') {
       e.preventDefault();
       document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' });
-      window.location.hash = 'events';
+      window.history.pushState(null, '', '#events');
     }
   };
 

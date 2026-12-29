@@ -31,7 +31,7 @@ const projects = [
       "/assets/work/shemCol/landing.png",
       "/assets/work/shemCol/shem.png",
       "/assets/work/shemCol/howToOrder.png",
-      "/assets/work/shemCol/location.png",
+      "/assets/work/shemCol/location.webp",
     ],
     live: "https://shem-col.vercel.app/",
     github: "https://github.com/EdiGich",
@@ -92,7 +92,7 @@ const projects = [
       { name: "Framer Motion" },
     ],
     images: [
-      "/assets/work/milios/landing.png",
+      "/assets/work/milios/landing.webp",
       "/assets/work/milios/menu.png",
       "/assets/work/milios/menuCarousel.png",
       "/assets/work/milios/location.png",
@@ -115,9 +115,9 @@ const projects = [
       { name: "SQLite3" },
     ],
     images: [
-      "/assets/work/dtcwebprj/DTCWebLanding.png",
-      "/assets/work/dtcwebprj/events.png",
-      "/assets/work/dtcwebprj/GalleryPage.png",
+      "/assets/work/dtcwebprj/DTCWebLanding.webp",
+      "/assets/work/dtcwebprj/events.webp",
+      "/assets/work/dtcwebprj/GalleryPage.webp",
       "/assets/work/dtcwebprj/Contact.png",
       "/assets/work/dtcwebprj/404.png",
     ],
@@ -154,9 +154,9 @@ const projects = [
       { name: "Framer Motion" },
     ],
     images: [
-      "/assets/work/adamzaBBQ/landing.png",
+      "/assets/work/adamzaBBQ/landing.webp",
       "/assets/work/adamzaBBQ/menu.png",
-      "/assets/work/adamzaBBQ/carousel.png",
+      "/assets/work/adamzaBBQ/carousel.webp",
     ],
     live: "https://addamz-bbq.vercel.app/",
     github: "https://github.com/EdiGich",
@@ -175,9 +175,9 @@ const projects = [
       { name: "Vite" },
     ],
     images: [
-      "/assets/work/Vicks/landing.png",
-      "/assets/work/Vicks/pcs.png",
-      "/assets/work/Vicks/TRUSTED.png",
+      "/assets/work/Vicks/landing.webp",
+      "/assets/work/Vicks/pcs.webp",
+      "/assets/work/Vicks/TRUSTED.webp",
     ],
     live: "https://vickscomp.vercel.app/",
     github: "https://github.com/EdiGich",
@@ -212,6 +212,7 @@ const ProjectSlider = ({ images, title }) => {
                 src={src}
                 width={600}
                 height={400}
+                sizes="(min-width: 1200px) 50vw, 100vw"
                 className="w-full max-h-[400px] object-contain rounded-lg"
                 alt={`${title} screenshot ${idx + 1}`}
               />

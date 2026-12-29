@@ -12,38 +12,66 @@ This project is built with a modern tech stack focusing on performance, accessib
 - **UI Components:** [Radix UI](https://www.radix-ui.com/)
 - **Icons:** [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
 - **Sliders/Carousels:** [Swiper](https://swiperjs.com/)
-- **Emails:** [Resend](https://resend.com/) & [Nodemailer](https://nodemailer.com/)
+- **Emails:** [Resend](https://resend.com/)
+- **Chatbot:** [Google Gemini](https://ai.google.dev/)
+- **Database:** PostgreSQL with [Prisma](https://www.prisma.io/)
+
+## ✨ Features
+
+- **Portfolio pages:** home, services, resume, work and contact.
+- **AI chatbot:** answers visitors' questions using the knowledge base in `lib/knowledge-base.js`. Conversations are logged to PostgreSQL.
+- **Contact form:** sends messages by email through Resend.
+- **Events & News:** entries are listed in `lib/events.js`.
 
 ## 🛠️ Getting Started
 
-First, clone the repository and install the dependencies:
+You need Node.js 24 or later and a PostgreSQL database.
 
-```bash
-npm install
-# or
-yarn install
-# or
-pnpm install
-```
+1. Install the dependencies:
 
-Then, run the development server:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Copy `.env.example` to `.env` and fill in the values:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   | Variable | Used for |
+   | --- | --- |
+   | `DATABASE_URL` | PostgreSQL connection for the chat logs |
+   | `GEMINI_API_KEY` | Chatbot replies |
+   | `RESEND_API_KEY` | Contact form emails |
+
+   The contact form's recipient address is set in `app/api/contact/route.js`.
+
+3. Generate the Prisma client and apply the migrations:
+
+   ```bash
+   npx prisma generate
+   npx prisma migrate deploy
+   ```
+
+4. Start the development server and open [http://localhost:3000](http://localhost:3000):
+
+   ```bash
+   npm run dev
+   ```
+
+## 📜 Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Generates the Prisma client and builds for production |
+| `npm start` | Serves the production build |
+| `npm run lint` | Checks the code with ESLint |
 
 ## 📁 Project Structure
 
 - `app/`: Next.js App Router containing pages, layouts, and routing logic.
+- `app/api/`: Chatbot and contact form endpoints.
 - `components/`: Reusable UI components.
+- `lib/`: Chatbot knowledge base, event data and database helpers.
+- `prisma/`: Database schema, migrations and seed script.
 - `public/`: Static assets like images and fonts.
 
 ## 🌐 Deployment

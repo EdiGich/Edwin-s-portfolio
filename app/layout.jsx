@@ -51,9 +51,9 @@ export const metadata = {
     locale: "en_US",
     images: [
       {
-        url: `${BASE_URL}/assets/profile.png`,
-        width: 600,
-        height: 600,
+        url: `${BASE_URL}/assets/profile.jpg`,
+        width: 900,
+        height: 1200,
         alt: "Edwin Gichira",
       },
     ],
@@ -63,7 +63,7 @@ export const metadata = {
     title: "Edwin Gichira | Full-Stack Developer",
     description:
       "Edwin Gichira is a full-stack developer in Mombasa, Kenya, building AI-powered web and mobile solutions.",
-    images: [`${BASE_URL}/assets/profile.png`],
+    images: [`${BASE_URL}/assets/profile.jpg`],
   },
 };
 
@@ -75,7 +75,7 @@ const jsonLd = {
       "@id": `${BASE_URL}/#person`,
       name: "Edwin Gichira",
       url: `${BASE_URL}/`,
-      image: `${BASE_URL}/assets/profile.png`,
+      image: `${BASE_URL}/assets/profile.jpg`,
       jobTitle: "Full-Stack Developer",
       nationality: "Kenyan",
       address: {
