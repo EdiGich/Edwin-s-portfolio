@@ -24,6 +24,7 @@ export default function ChatInput({ onSend, disabled }) {
     <div className="flex items-center gap-2 px-4 py-3 border-t border-white/[0.06] bg-white/[0.01]">
       <input
         type="text"
+        maxLength={1000}
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleKeyDown}

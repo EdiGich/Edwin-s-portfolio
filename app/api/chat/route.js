@@ -1,13 +1,52 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { systemPrompt } from "@/lib/knowledge-base";
 import { logChat, updateChatWithResponse } from "@/lib/chat-logger";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const MAX_QUESTION_LENGTH = 1000;
+const MAX_HISTORY_MESSAGES = 20;
+const MAX_HISTORY_MESSAGE_LENGTH = 4000;
+
+const isValidMessage = (msg) =>
+  (msg?.role === "user" || msg?.role === "assistant") &&
+  typeof msg.content === "string";
 
 export async function POST(request) {
   try {
-    const { messages, sessionId } = await request.json();
+    const retryAfter = checkRateLimit(request, {
+      name: "chat",
+      perIp: 10,
+      total: 60,
+      windowMs: 60 * 1000,
+    });
+    if (retryAfter) {
+      return new Response(JSON.stringify({ error: "rate_limited" }), {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(retryAfter),
+        },
+      });
+    }
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    const body = await request.json().catch(() => null);
+    const messages = body?.messages;
+    const sessionId = body?.sessionId;
+
+    if (!Array.isArray(messages) || messages.length === 0) {
       return new Response(JSON.stringify({ error: "Messages are required" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const currentMessage = messages[messages.length - 1]?.content;
+    if (
+      !messages.every(isValidMessage) ||
+      !currentMessage.trim() ||
+      currentMessage.length > MAX_QUESTION_LENGTH
+    ) {
+      return new Response(JSON.stringify({ error: "Invalid message" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });
@@ -22,10 +61,10 @@ export async function POST(request) {
     }
 
     let chatLog = null;
-    if (sessionId) {
+    if (typeof sessionId === "string" && sessionId && sessionId.length <= 100) {
       chatLog = await logChat({
         sessionId,
-        userMessage: messages[messages.length - 1]?.content || "",
+        userMessage: currentMessage,
       });
     }
 
@@ -35,12 +74,18 @@ export async function POST(request) {
       systemInstruction: systemPrompt,
     });
 
-    const history = messages.slice(0, -1).map((msg) => ({
+    const recentMessages = messages
+      .slice(0, -1)
+      .slice(-MAX_HISTORY_MESSAGES)
+      .filter((msg) => msg.content.trim());
+    // Gemini requires the history to start with a user message.
+    const firstUserIndex = recentMessages.findIndex((msg) => msg.role === "user");
+    const history = (
+      firstUserIndex === -1 ? [] : recentMessages.slice(firstUserIndex)
+    ).map((msg) => ({
       role: msg.role === "assistant" ? "model" : "user",
-      parts: [{ text: msg.content }],
+      parts: [{ text: msg.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH) }],
     }));
-
-    const currentMessage = messages[messages.length - 1].content;
 
     const chat = model.startChat({ history });
     const result = await chat.sendMessageStream(currentMessage);

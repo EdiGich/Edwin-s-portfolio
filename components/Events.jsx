@@ -40,7 +40,7 @@ const Events = () => {
       id="events"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.2, duration: 0.5 }}
+      transition={{ delay: 0.4, duration: 0.5 }}
       className="py-12 xl:py-16"
     >
       <div className="container mx-auto">

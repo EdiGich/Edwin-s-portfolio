@@ -8,6 +8,7 @@ import StairTransition from "@/components/StairTransition";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
 import ChatBot from "@/components/chat/chat-bot";
+import { BASE_URL, profileImage } from "@/lib/seo";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -15,7 +16,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrainsMono",
 });
 
-const BASE_URL = "https://edwingichira.dev";
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
@@ -49,21 +49,14 @@ export const metadata = {
     siteName: "Edwin Gichira",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: `${BASE_URL}/assets/profile.jpg`,
-        width: 900,
-        height: 1200,
-        alt: "Edwin Gichira",
-      },
-    ],
+    images: [profileImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Edwin Gichira | Full-Stack Developer",
     description:
       "Edwin Gichira is a full-stack developer in Mombasa, Kenya, building AI-powered web and mobile solutions.",
-    images: [`${BASE_URL}/assets/profile.jpg`],
+    images: [profileImage.url],
   },
 };
 
@@ -75,7 +68,7 @@ const jsonLd = {
       "@id": `${BASE_URL}/#person`,
       name: "Edwin Gichira",
       url: `${BASE_URL}/`,
-      image: `${BASE_URL}/assets/profile.jpg`,
+      image: profileImage.url,
       jobTitle: "Full-Stack Developer",
       nationality: "Kenyan",
       address: {

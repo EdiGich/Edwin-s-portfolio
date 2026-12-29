@@ -1,3 +1,5 @@
+import { socialMetadata } from "@/lib/seo";
+
 export const metadata = {
   title: "Contact",
   description:
@@ -5,13 +7,12 @@ export const metadata = {
   alternates: {
     canonical: "/contact",
   },
-  openGraph: {
+  ...socialMetadata({
     title: "Contact | Edwin Gichira",
     description:
       "Get in touch with Edwin Gichira for web development, Flutter app development, or UI design projects.",
-    url: "https://edwingichira.dev/contact",
-    type: "website",
-  },
+    path: "/contact",
+  }),
 };
 
 export default function ContactLayout({ children }) {

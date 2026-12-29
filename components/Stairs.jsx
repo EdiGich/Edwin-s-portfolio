@@ -33,9 +33,9 @@ const Stairs = () => {
             animate="animate"
             exit="exit"
             transition={{
-              duration: 0.6,
+              duration: 0.4,
               ease: "easeInOut",
-              delay: reversedIndex(index) * 0.25, // Adjusted delay for staggered effect
+              delay: reversedIndex(index) * 0.06, // Adjusted delay for staggered effect
             }}
             // className="h-[16.666%] w-full bg-green-800 relative" // Each stair takes 1/6th of the height
             style={{

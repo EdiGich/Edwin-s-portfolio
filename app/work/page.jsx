@@ -5,6 +5,7 @@ import {
   BsChevronLeft,
   BsChevronRight,
   BsGithub,
+  BsBoxArrowUpRight,
 } from "react-icons/bs";
 import {
   Tooltip,
@@ -17,7 +18,41 @@ import Link from "next/link";
 
 const projects = [
   {
-    num: "01",
+    category: "AI Healthcare · Team Project",
+    title: "AfiyaPal",
+    description:
+      "An AI-powered health platform for African communities, offering symptom guidance in English and Swahili, health articles, and connections to healthcare professionals. Built with team Eagles.",
+    stack: [{ name: "Next.js" }, { name: "Gemini AI" }],
+    images: [
+      "/assets/work/afiyaPal/landing.webp",
+      "/assets/work/afiyaPal/banner.webp",
+      "/assets/work/afiyaPal/howItWorks.webp",
+      "/assets/work/afiyaPal/articles.webp",
+    ],
+    live: "https://afiyapal.co.ke",
+    showLive: true,
+  },
+  {
+    category: "Mobile App",
+    title: "Learn Gĩkũyũ",
+    description:
+      "An offline-first Flutter app for learning Kikuyu, with structured lessons, practice, games, proverbs, and stories. Progress stays on the device with no account needed, and an optional AI tutor is available online.",
+    stack: [
+      { name: "Flutter" },
+      { name: "Riverpod" },
+      { name: "Drift (SQLite)" },
+      { name: "Gemini AI" },
+    ],
+    images: [
+      "/assets/work/learnKikuyu/home.webp",
+      "/assets/work/learnKikuyu/lessons.webp",
+      "/assets/work/learnKikuyu/proverbs.webp",
+      "/assets/work/learnKikuyu/games.webp",
+      "/assets/work/learnKikuyu/progress.webp",
+    ],
+    github: "https://github.com/EdiGich/ed_gikuyu_app",
+  },
+  {
     category: "E-commerce",
     title: "Shem Collections",
     description:
@@ -38,7 +73,6 @@ const projects = [
     isPrivate: true,
   },
   {
-    num: "02",
     category: "AMD Dev Cloud Hackathon 2026 & GDG Pwani AI Hackathon 2026.",
     title: "Farmi Pal",
     description:
@@ -59,7 +93,6 @@ const projects = [
     github: "https://github.com/EdiGich/farmi-pal.git",
   },
   {
-    num: "03",
     category: "Full-Stack",
     title: "Kuwa Makini",
     description:
@@ -81,7 +114,6 @@ const projects = [
     isPrivate: true,
   },
     {
-    num: "04",
     category: "Frontend",
     title: "Pizza Place Website",
     description:
@@ -102,7 +134,6 @@ const projects = [
     isPrivate: true,
   },
   {
-    num: "05",
     category: "Full-Stack",
     title: "DTC Catering Website",
     description:
@@ -125,7 +156,6 @@ const projects = [
     github: "https://github.com/EdiGich/Catering",
   },
   {
-    num: "06",
     category: "Flutter Frontend · Django Backend",
     title: "DTC Content Management App",
     description:
@@ -143,7 +173,6 @@ const projects = [
 
 
   {
-    num: "07",
     category: "Frontend",
     title: "BBQ Restaurant Website",
     description:
@@ -164,7 +193,6 @@ const projects = [
   },
 
   {
-    num: "08",
     category: "Frontend",
     title: "Computer Shop Website",
     description:
@@ -307,7 +335,7 @@ const Work = () => {
               </ul>
               <div className="flex gap-4 justify-center xl:justify-start">
                 <TooltipProvider delayDuration={100}>
-                  <Tooltip>
+                  {project.github && <Tooltip>
                     <TooltipTrigger asChild>
                       <Link
                         href={project.github}
@@ -326,7 +354,23 @@ const Work = () => {
                     <TooltipContent>
                       <p>{project.isPrivate ? "Private Repo (View Profile)" : "GitHub Repo"}</p>
                     </TooltipContent>
-                  </Tooltip>
+                  </Tooltip>}
+                  {project.showLive && <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit the ${project.title} website`}
+                        className="w-[50px] h-[50px] rounded-full bg-white/10 flex items-center justify-center group"
+                      >
+                        <BsBoxArrowUpRight aria-hidden="true" className="text-white text-xl group-hover:text-accent" />
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Live Website</p>
+                    </TooltipContent>
+                  </Tooltip>}
                 </TooltipProvider>
               </div>
 

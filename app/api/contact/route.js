@@ -1,59 +1,95 @@
-import dotenv from 'dotenv';
-dotenv.config();
-
 import { Resend } from "resend";
+import { checkRateLimit } from "@/lib/rate-limit";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const MAX_LENGTHS = { name: 100, email: 254, phone: 30, subject: 150, message: 5000 };
+const EMAIL_PATTERN = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+const escapeHtml = (text) =>
+  text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const toSingleLine = (text) => text.replace(/\s+/g, " ");
 
 export async function POST(req) {
+  const retryAfter = checkRateLimit(req, {
+    name: "contact",
+    perIp: 5,
+    total: 30,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (retryAfter) {
+    return Response.json(
+      { error: "Too many messages sent. Please try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } }
+    );
+  }
+
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Invalid JSON format" }, { status: 400 });
+  }
+
+  const fields = {};
+  for (const [field, maxLength] of Object.entries(MAX_LENGTHS)) {
+    const value = body?.[field] ?? "";
+    if (typeof value !== "string" || value.length > maxLength) {
+      return Response.json(
+        { error: `The ${field} must be ${maxLength} characters or fewer.` },
+        { status: 400 }
+      );
+    }
+    fields[field] = value.trim();
+  }
+
+  const { name, email, phone, subject, message } = fields;
+
+  if (!name || !email || !message) {
+    return Response.json(
+      { error: "Name, email, and message are required." },
+      { status: 400 }
+    );
+  }
+  if (!EMAIL_PATTERN.test(email)) {
+    return Response.json(
+      { error: "Please enter a valid email address." },
+      { status: 400 }
+    );
+  }
+
   try {
     if (!process.env.RESEND_API_KEY) {
       throw new Error("Missing RESEND_API_KEY in environment variables");
     }
 
-    let body;
-    try {
-      body = await req.json();
-    } catch (jsonError) {
-      return new Response(JSON.stringify({ error: "Invalid JSON format" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    const { name, email, message, phone, subject} = body;
-
-    if (!name || !email  || !message) {
-      return new Response(JSON.stringify({ error: "Name, email, and message are required" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    const emailSubject = subject ? subject : `Contact Form Submission from ${name}`;
-
-    const data = await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    // Resend reports failures in `error` instead of throwing.
+    const { error } = await resend.emails.send({
       from: "onboarding@resend.dev",
       to: "edwingichira801@gmail.com",
       replyTo: email,
-      subject: emailSubject,
+      subject: toSingleLine(subject || `Contact Form Submission from ${name}`),
       html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || "N/A"}</p>
-        <p><strong>Message:</strong> ${message}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phone) || "N/A"}</p>
+        <p><strong>Message:</strong></p>
+        <p style="white-space: pre-wrap">${escapeHtml(message)}</p>
       `,
     });
+    if (error) throw new Error(error.message);
 
-    return new Response(JSON.stringify({ success: true, data }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-
+    return Response.json({ success: true });
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    console.error("Contact API error:", error);
+    return Response.json(
+      { error: "Your message couldn't be sent. Please try again later." },
+      { status: 500 }
+    );
   }
 }

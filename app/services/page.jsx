@@ -26,13 +26,13 @@ const services = [
       "Developing cross-platform mobile applications using Flutter, delivering smooth performance, modern UI, and seamless integration with backend services.",
     href: "/work",
   },
-  // {
-  //   num: "04",
-  //   title: "Machine Learning",
-  //   description:
-  //     "Currently learning machine learning, including work on a sentiment analysis model to enhance application capabilities and deliver data-driven solutions.",
-  //   href: "/work",
-  // },
+  {
+    num: "04",
+    title: "AI Integration",
+    description:
+      "Adding AI features such as chatbots, assistants, and content classification to new or existing web and mobile apps, using the Gemini, OpenAI, and Claude APIs.",
+    href: "/work",
+  },
 ];
 
 // Animation variants for the container and children
@@ -41,7 +41,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      delay: 2.4,
+      delay: 0.3,
       duration: 0.4,
       ease: "easeIn",
       staggerChildren: 0.2,
@@ -60,13 +60,13 @@ const cardVariants = {
 
 const Services = () => {
   return (
-    <section className="min-h-[80vh] flex flex-col justify-center py-12 xl:py-0">
+    <section className="min-h-[80vh] flex flex-col justify-center py-12">
       <div className="container mx-auto">
         {/* Header */}
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.2, duration: 0.4, ease: "easeIn" }}
+          transition={{ delay: 0.2, duration: 0.4, ease: "easeIn" }}
           className="text-4xl md:text-5xl font-bold text-white text-center mb-12"
         >
           My Services
@@ -83,7 +83,7 @@ const Services = () => {
             <motion.div
               key={index}
               variants={cardVariants}
-              className="flex-1 flex flex-col justify-center gap-6 group hover:bg-[#232329]/80 transition-all duration-300 p-6 rounded-xl shadow-lg hover:shadow-xl border border-white/10"
+              className="flex-1 flex flex-col justify-start gap-6 group hover:bg-[#232329]/80 transition-all duration-300 p-6 rounded-xl shadow-lg hover:shadow-xl border border-white/10"
             >
               {/* Top */}
               <div className="w-full flex justify-between items-center">

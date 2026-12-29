@@ -1,3 +1,5 @@
+import { socialMetadata } from "@/lib/seo";
+
 export const metadata = {
   title: "Resume & Experience",
   description:
@@ -5,13 +7,12 @@ export const metadata = {
   alternates: {
     canonical: "/resume",
   },
-  openGraph: {
+  ...socialMetadata({
     title: "Resume & Experience | Edwin Gichira",
     description:
       "Edwin Gichira's professional background — 3+ years building web and mobile solutions with React, Next.js, Flutter, and Django.",
-    url: "https://edwingichira.dev/resume",
-    type: "website",
-  },
+    path: "/resume",
+  }),
 };
 
 export default function ResumeLayout({ children }) {

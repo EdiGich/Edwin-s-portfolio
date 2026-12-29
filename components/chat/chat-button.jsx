@@ -9,7 +9,7 @@ export default function ChatButton({ isOpen, onClick }) {
   const [breathing, setBreathing] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setBreathing(true), 2600 + 400 + 100);
+    const timer = setTimeout(() => setBreathing(true), 800 + 400 + 100);
     return () => clearTimeout(timer);
   }, []);
 
@@ -66,8 +66,8 @@ export default function ChatButton({ isOpen, onClick }) {
               : "0 0 12px rgba(34,197,94,0.4)",
           }}
           transition={{
-            opacity: { delay: 2.6, duration: 0.4, ease: "easeOut" },
-            scale: { delay: 2.6, type: "spring", stiffness: 300, damping: 15 },
+            opacity: { delay: 0.8, duration: 0.4, ease: "easeOut" },
+            scale: { delay: 0.8, type: "spring", stiffness: 300, damping: 15 },
             boxShadow: {
               duration: 1.5,
               repeat: breathing && !isOpen ? Infinity : 0,

@@ -8,7 +8,7 @@ const stats = [
     text: 'Years of experience',
   },
   {
-    num: 8,
+    num: 9,
     text: 'Completed projects',
   },
   {

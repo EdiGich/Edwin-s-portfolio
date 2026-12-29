@@ -61,11 +61,10 @@ const experience = {
       company: "TechAI Path",
       position: "Innovation and Inception Lead",
       duration: "Jun 2026 - Present",
-      type: "Part-time · 5 mos",
+      type: "Part-time",
       location: "Kenya · Hybrid",
-      status: "Present",
-      description: "Technical mentorship.",
-      skills: ["Core Java", "Django", "+3 skills"],
+      description: "Providing technical mentorship.",
+      skills: ["Core Java", "Django"],
     },
     {
       company: "Freelance",
@@ -136,7 +135,7 @@ const skills = {
   ],
   OtherSkills: [
     { name: "Proficient in Linux & Windows Operating Systems" },
-    { name: "Computer Hardware Maintenance Coutesy of Close the Gap Kenya" },
+    { name: "Computer Hardware Maintenance Courtesy of Close the Gap Kenya" },
     { name: "Network Configuration" },
     { name: "Corel Draw, Ms Office suite" },
   ],
@@ -148,7 +147,7 @@ const Resume = () => {
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.3, duration: 0.4, ease: "easeIn" },
       }}
       className="min-h-[80vh] flex items-center justify-center py-12 xl:py-0"
     >
@@ -194,9 +193,6 @@ const Resume = () => {
                         )}
                         {item.location && (
                           <p className="text-xs text-white/40">{item.location}</p>
-                        )}
-                        {item.status && (
-                          <p className="text-xs text-white/40">{item.status}</p>
                         )}
                         {item.description && (
                           <p className="text-sm text-white/60 mt-2">{item.description}</p>

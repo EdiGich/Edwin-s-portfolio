@@ -39,6 +39,7 @@ const Contact = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailError, setEmailError] = useState(false);
+  const [status, setStatus] = useState(null);
 
   const handleSubjectChange = (reason) => {
     setSelectedReason(reason);
@@ -66,6 +67,7 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setStatus(null);
 
     const subject = selectedReason === "custom" ? customReason : selectedReason;
     const formData = { name, email, phone, message, subject };
@@ -80,7 +82,10 @@ const Contact = () => {
       const data = await response.json();
 
       if (response.ok) {
-        alert("Message sent successfully!");
+        setStatus({
+          type: "success",
+          text: "Thanks! Your message has been sent. I'll get back to you soon.",
+        });
         setName("");
         setEmail("");
         setPhone("");
@@ -88,11 +93,14 @@ const Contact = () => {
         setCustomReason("");
         setMessage("");
       } else {
-        alert(`Error: ${data.error}`);
+        setStatus({ type: "error", text: data.error });
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Failed to send message.");
+      setStatus({
+        type: "error",
+        text: "Your message couldn't be sent. Check your connection and try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -149,7 +157,7 @@ const Contact = () => {
                   Select or define Subject
                 </label>
                 <div className="flex flex-wrap gap-4">
-                  {["Web Development", "Flutter App Development"].map(
+                  {["Web Development", "Flutter App Development", "AI Integration"].map(
                     (service) => (
                       <button
                         key={service}
@@ -204,6 +212,19 @@ const Contact = () => {
               >
                 {loading ? "Sending..." : "Send message"}
               </Button>
+              <div aria-live="polite">
+                {status && (
+                  <p
+                    className={`rounded-lg border p-4 text-sm ${
+                      status.type === "success"
+                        ? "border-accent/40 bg-accent/10 text-accent"
+                        : "border-red-400/40 bg-red-500/10 text-red-300"
+                    }`}
+                  >
+                    {status.text}
+                  </p>
+                )}
+              </div>
             </form>
           </div>
           {/* info */}
